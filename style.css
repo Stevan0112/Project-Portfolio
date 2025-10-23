@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #21243d;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.container {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    grid-area: header;
+    background-color: #ffffff;
+    padding: 1rem;
+}
+header nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+}
+header nav ul a {
+    text-decoration: none;
+    color: #000000;
+    font-weight: bold;
+}
+
+/* Main */
+main {
+    grid-area: main;
+    flex-wrap: wrap;
+}
+
+.hero {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    padding: 4rem 7rem 4rem 7rem;
+    gap: 2rem;
+}
+.hero-detail h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+.hero-detail p {
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+.hero-detail button {
+    padding: 0.75rem 1.5rem;
+    background-color: #ff6464;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.posts h2, .project h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.posts {
+    display: grid;
+    grid-template-rows: 40px 1fr;
+    background-color: #edf7fa;
+    padding: 1rem 7rem 0 7rem;
+}
+.posts-header {
+    display: flex;
+    justify-content: space-between;
+}
+.posts-header a {
+    text-decoration: none;
+    color: #00a8cc;
+}
+.posts-detail {
+    display: flex;
+    /* flex-wrap: wrap; */
+    gap: 1rem;
+}
+.posts-detail aside {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+.posts-detail aside #date-title {
+    margin-bottom: 1rem;
+}
+
+.project {
+    display: grid;
+    grid-template-rows: 50px 1fr;
+    padding: 2rem 7rem 2rem 7rem;
+}
+.project-total {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.project-total article {
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid;
+}
+.project-total article img {
+    border-radius: 10px;
+}
+.project-total .project-detail #date-title {
+    margin-bottom: 1rem;
+    color: #8695a4;
+}
+.project-total .project-detail span {
+    background-color: #142850;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 20px;
+    padding: 1px 7px;
+}
+/* Footer */
+footer {
+    grid-area: footer;
+    background-color: #ffffff;
+    padding: 1rem;
+    text-align: center;
+    color: #000000;
+}
+footer ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+footer ul a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 2rem;
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-areas:
+            "header"
+            "main"
+            "footer";
+        grid-template-columns: auto 1fr auto;
+    }
+
+    /* Header */
+    header nav {
+        display: none;
+    }
+    header nav ul {
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 2rem;
+    }
+    header {
+        display: flex;
+        justify-content: flex-end;
+    }
+    header::after {
+        content: "☰";
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+    header nav.active {
+        transition: transform 0.3s ease-in-out;
+    }
+    header nav {
+        display: block;
+        position: fixed;
+        top: 0px;
+        left: 0px;
+        width: 220px;
+        height: calc(100%);
+        background-color: #ffffff;
+        border: 1px solid #e0e0e0;
+        padding: 1rem;
+        transform: translateX(-100%);
+    }
+    header nav.active {
+        transform: translateX(0);
+    }
+
+    /* Main */
+    .hero {
+        flex-direction: column;
+        padding: 2rem;
+        text-align: center;
+    }
+    .hero img {
+        width: 80%;
+        height: auto;
+    }
+    .posts-detail {
+        flex-direction: column;
+    }
+    .project-total article {
+        flex-direction: column;
+        align-items: center;
+    }
+    .project-total article img {
+        width: 100%;
+        height: auto;
+    }
+    .posts, .project {
+        padding: 2rem;
+    }
+}
